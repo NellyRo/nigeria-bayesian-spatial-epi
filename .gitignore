@@ -1,0 +1,15 @@
+# Data: raw downloads and processed panels are reproducible via src/
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Streamlit / OS / editors
+.streamlit/secrets.toml
+.DS_Store
+.idea/
+.vscode/

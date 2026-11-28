@@ -1,0 +1,75 @@
+{
+  "admin1_units": 37,
+  "states_plus_fct": true,
+  "unmatched_names": 0,
+  "valid_geometries": true,
+  "boundary_name_variants_mapped": {
+    "Abuja Federal Capital Territory": "Federal Capital Territory"
+  },
+  "adjacency": {
+    "type": "Queen contiguity",
+    "edges": 86,
+    "symmetric": true,
+    "connected_components": 1,
+    "islands": 0,
+    "neighbours_min": 1,
+    "neighbours_max": 10,
+    "neighbours_mean": 4.648648648648648
+  },
+  "national_thresholds": {
+    "malaria_rdt": {
+      "value": 36.2,
+      "survey": "NG2018DHS",
+      "period": ""
+    },
+    "u5mr": {
+      "value": 129.0,
+      "survey": "NG2018DHS",
+      "period": "Ten years preceding the survey"
+    },
+    "facility_delivery_2025": {
+      "value": 47.8,
+      "survey": "NG2025DHS",
+      "period": "Two years preceding the survey"
+    },
+    "basic_vaccination": {
+      "value": 31.3,
+      "survey": "NG2018DHS",
+      "period": ""
+    }
+  },
+  "indicators": {
+    "malaria_rdt": {
+      "dhs_id": "ML_PMAL_C_RDT",
+      "survey": "NG2018DHS",
+      "period": "",
+      "has_design_based_ci": true,
+      "min": 3.4,
+      "max": 76.8
+    },
+    "u5mr": {
+      "dhs_id": "CM_ECMR_C_U5M",
+      "survey": "NG2018DHS",
+      "period": "Ten years preceding the survey",
+      "has_design_based_ci": true,
+      "min": 30.0,
+      "max": 252.0
+    },
+    "facility_delivery_2025": {
+      "dhs_id": "RH_DELP_C_DHF",
+      "survey": "NG2025DHS",
+      "period": "Two years preceding the survey",
+      "has_design_based_ci": false,
+      "min": 10.4,
+      "max": 97.4
+    },
+    "basic_vaccination": {
+      "dhs_id": "CH_VACC_C_BAS",
+      "survey": "NG2018DHS",
+      "period": "",
+      "has_design_based_ci": false,
+      "min": 4.6,
+      "max": 75.8
+    }
+  }
+}

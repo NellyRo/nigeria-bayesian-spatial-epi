@@ -1,0 +1,32 @@
+{
+  "pinned_utc": "2026-11-28T19:18:46+00:00",
+  "files": {
+    "geoboundaries_NGA_ADM1.geojson": {
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/NGA/ADM1/geoBoundaries-NGA-ADM1_simplified.geojson",
+      "simplified": true,
+      "boundary_year": "2022",
+      "source": "GRID3",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "sha256": "ce63e840c76dad76699fa9e3eb6981366119daf63cad89dac8512b32381fee0a",
+      "bytes": 827862
+    },
+    "dhs_latest_subnational.json": {
+      "url": "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&breakdown=subnational&selectSurveys=latest&indicatorIds=CM_ECMR_C_U5M%2CML_PMAL_C_RDT%2CRH_DELP_C_DHF%2CCH_VACS_C_BAS&f=json&perpage=5000",
+      "records": 86,
+      "sha256": "6988a9175b0adb67c64c9f4f13c0fdd2f28f5c254e795d24182e51b4d85562f0",
+      "bytes": 67412
+    },
+    "dhs_2018_subnational.json": {
+      "url": "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&breakdown=subnational&surveyIds=NG2018DHS&indicatorIds=CM_ECMR_C_U5M%2CML_PMAL_C_RDT%2CRH_DELP_C_DHF%2CCH_VACC_C_BAS&f=json&perpage=5000",
+      "records": 258,
+      "sha256": "a2bae7fca4fd2e90b53644b3597aa6172013298e7ca7b84c892cc9a919a6932c",
+      "bytes": 198996
+    },
+    "dhs_national.json": {
+      "url": "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&breakdown=national&surveyIds=NG2018DHS%2CNG2025DHS&indicatorIds=CM_ECMR_C_U5M%2CML_PMAL_C_RDT%2CRH_DELP_C_DHF%2CCH_VACS_C_BAS%2CCH_VACC_C_BAS&f=json&perpage=5000",
+      "records": 14,
+      "sha256": "437d3c1c97ea396972d439e14fc8478ed76bdb1c76a6ba25ab897b3416ff5328",
+      "bytes": 10588
+    }
+  }
+}
