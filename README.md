@@ -1,5 +1,17 @@
 # Nigeria Bayesian Spatial Epidemiology: Small-Area Health Risk Mapping
 
+## At a glance
+
+| | |
+|---|---|
+| **Question** | Which Nigerian states have high-certainty excess child malaria and mortality risk, once survey noise is accounted for? |
+| **Data** | geoBoundaries Admin-1 boundaries (36 states + FCT) and DHS state indicators (Nigeria DHS 2018 and 2025). |
+| **Methods** | Queen contiguity, Moran's I and LISA, BYM2 Bayesian small-area model in PyMC, exceedance probabilities, interactive Streamlit dashboard. |
+| **Key result** | Strong spatial clustering (Moran's I **0.40–0.76**). **12** states (malaria) and **8** (under-5 mortality) exceed the national rate with at least 90% posterior probability; the model converged (R-hat ≤ 1.004, 0 divergences). |
+| **Engineering** | Interactive dashboard, 18 tests (harmonisation, MCMC convergence, dashboard), Docker. |
+
+![Exceedance probability map](reports/exceedance_probability_map.png)
+
 A reproducible, CPU-only pipeline for **Bayesian small-area estimation (SAE)** of child-health risk across **Nigeria's 36 states + the Federal Capital Territory**. It comes with an **interactive Streamlit dashboard** for policy and NGO prioritisation. The pipeline:
 
 1. downloads official **Admin-1 boundaries** (geoBoundaries / GRID3) and **state-level DHS survey indicators** (DHS Program API), all SHA-256 pinned;
