@@ -101,8 +101,13 @@ def main() -> None:
                         labels={"crude": "Crude", "posterior_mean": "Smoothed", "hdi94_low": "94% HDI low",
                                 "hdi94_high": "94% HDI high", "hdi94_width": "94% HDI width",
                                 "exceedance_at_threshold": f"P(> {threshold:g})", "lisa_cluster": "LISA"})
-    fig.update_geos(fitbounds="locations", visible=False)
-    fig.update_layout(margin=dict(l=0, r=0, t=10, b=0), height=560)
+    # Fill the panel: Mercator projection fitted to Nigeria, map domain spanning the whole figure,
+    # and a slim colour bar placed inside the figure so it does not shrink the map.
+    fig.update_geos(fitbounds="locations", visible=False, projection_type="mercator",
+                    domain=dict(x=[0, 0.92], y=[0, 1]))
+    fig.update_layout(margin=dict(l=0, r=0, t=0, b=0), height=500,
+                      coloraxis_colorbar=dict(thickness=14, len=0.75, x=0.93, xanchor="left",
+                                              title=dict(side="right")))
 
     left, right = st.columns([3, 2])
     with left:
