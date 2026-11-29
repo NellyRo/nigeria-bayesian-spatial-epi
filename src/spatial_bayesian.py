@@ -81,6 +81,9 @@ LISA_LABELS = {1: "High-High (hotspot)", 2: "Low-High (outlier)", 3: "Low-Low (c
                4: "High-Low (outlier)", 0: "Not significant"}
 LISA_COLORS = {1: "#d7301f", 2: "#9ecae1", 3: "#2171b5", 4: "#fc9272", 0: "#e8e8e8"}
 INK, INK_2 = "#191919", "#666666"
+# Label positions (lon, lat) for states whose labels would collide in the crowded south-east;
+# drawn with a thin leader line to the state.
+LABEL_OFFSETS = {"Rivers": (6.30, 3.95), "Akwa Ibom": (8.75, 4.25), "Abia": (8.95, 5.30)}
 
 warnings.filterwarnings("ignore")
 log = logging.getLogger("spatial_bayesian")
@@ -193,9 +196,14 @@ def _label_states(ax, g, values, fmt, which):
         pt = r.geometry.representative_point()
         value = fmt(values[r["state"]])
         name = r["state"].replace("Federal Capital Territory", "FCT")
-        ax.annotate(f"{name}\n{value}" if value else name,
-                    (pt.x, pt.y), ha="center", va="center", fontsize=6.5, color=INK,
-                    bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.75))
+        text = f"{name}\n{value}" if value else name
+        style = dict(ha="center", va="center", fontsize=6.5, color=INK, annotation_clip=False,
+                     bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.75))
+        if r["state"] in LABEL_OFFSETS:
+            ax.annotate(text, (pt.x, pt.y), xytext=LABEL_OFFSETS[r["state"]],
+                        arrowprops=dict(arrowstyle="-", color=INK_2, lw=0.6, shrinkA=0, shrinkB=0), **style)
+        else:
+            ax.annotate(text, (pt.x, pt.y), **style)
 
 
 def plot_raw_vs_smoothed(g, est: dict, path: Path) -> None:
@@ -247,6 +255,10 @@ def plot_lisa(g, lisa_by: dict, moran_by: dict, path: Path) -> None:
         m.plot(color=m["color"], ax=ax, edgecolor="white", linewidth=0.6)
         sig = m[m.cluster > 0]
         _label_states(ax, m, dict(zip(m.state, m.cluster_label)), lambda v: "", sig.state.tolist())
+        x0, x1 = ax.get_xlim()
+        y0, y1 = ax.get_ylim()
+        ax.set_xlim(x0, max(x1, 9.6))   # room for offset labels in the sea / east
+        ax.set_ylim(min(y0, 3.7), y1)
         mi = moran_by[col]
         name = MODELLED.get(col, CONTEXT.get(col))[0]
         _map_axis(ax, f"{name}\nGlobal Moran's I = {mi['I']:.2f} (permutation p = {mi['p_sim']:.4f})")
