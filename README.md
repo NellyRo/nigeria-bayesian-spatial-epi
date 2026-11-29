@@ -252,3 +252,7 @@ Three problems were caught and fixed during development, before the final run:
 > Anselin L. Local indicators of spatial association — LISA. *Geogr Anal* 1995;27:93–115.
 >
 > Runfola D, et al. geoBoundaries: A global database of political administrative boundaries. *PLoS ONE* 2020;15:e0231866.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE), Copyright (c) 2026 Nelly Eke Okoroafo. The MIT License covers the code only. The datasets and pretrained models it downloads remain under their own licences and terms of use, as listed above.
