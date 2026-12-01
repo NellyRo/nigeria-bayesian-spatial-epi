@@ -109,8 +109,8 @@ All four indicators are strongly spatially clustered, with a clear **north–sou
 |---|---|---|---|---:|
 | Under-5 mortality | Anambra | 58 (23–93) | 72 (42–100) | 0.44 |
 | Under-5 mortality | Ogun | 30 (17–43) | 40 (26–55) | 0.25 |
-| Malaria | Lagos | 3.4% (1.2–5.6) | 5.3% (2.3–9.1) | 0.30 |
-| Malaria | Edo | 19.1% (9.9–28.2) | 22.3% (14.1–31.8) | 0.22 |
+| Malaria | Lagos | 3.4% (1.2–5.6) | 5.3% (2.2–9.0) | 0.30 |
+| Malaria | Edo | 19.1% (9.9–28.2) | 22.3% (14.1–31.7) | 0.22 |
 
 ![Crude vs smoothed](reports/raw_vs_smoothed_map.png)
 
@@ -119,7 +119,7 @@ All four indicators are strongly spatially clustered, with a clear **north–sou
 ### Interpretation
 
 * **Smoothing is modest overall, and that's correct.** DHS state samples are fairly large, so the model gives on average only 11–13% weight to neighbours. It moves the *imprecise* estimates, such as Anambra's under-5 mortality (CI 23–93) and Lagos's very low malaria, and leaves precise ones like Kebbi's 76.8% nearly unchanged (74.2%). The crude ranking is largely confirmed (correlation 0.996).
-* **The policy value is the exceedance probability.** It separates high-certainty states (12 for malaria, 8 for under-5 mortality; Bauchi, Gombe, Jigawa, Kano, Katsina, Kebbi and Sokoto are on both lists) from states whose apparent excess may be noise. For example, Kwara's malaria point estimate of 43% looks high, but P(> 36.2%) is only 0.87.
+* **The policy value is the exceedance probability.** It separates high-certainty states (12 for malaria, 8 for under-5 mortality; Bauchi, Gombe, Jigawa, Kano, Katsina, Kebbi and Sokoto are on both lists) from states whose apparent excess may be noise. For example, Kwara's malaria point estimate of 44% looks high, but P(> 36.2%) is only 0.87.
 * **Risk is strongly spatial** (ρ = 0.80–0.90): most between-state variation follows the regional gradient, not idiosyncratic state effects. That supports regional rather than purely state-by-state targeting in the north-west and north-east.
 * **Several southern states, notably Osun, Ekiti and Ebonyi, exceed the national malaria rate with high certainty** despite the southern coldspot, so north-only targeting would miss them.
 
